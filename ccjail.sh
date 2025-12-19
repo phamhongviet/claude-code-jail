@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
 
 case "$1" in
-    clsd)
+    csd)
         cmd='claude --model sonnet --dangerously-skip-permissions'
         shift
         ;;
-    clsod)
+    cod)
         cmd='claude --model opus --dangerously-skip-permissions'
+        shift
+        ;;
+    csdp)
+        cmd='claude --model sonnet --dangerously-skip-permissions --print'
+        shift
+        ;;
+    codp)
+        cmd='claude --model opus --dangerously-skip-permissions --print'
         shift
         ;;
     *)
