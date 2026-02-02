@@ -22,4 +22,7 @@ case "$1" in
         ;;
 esac
 
-docker run --rm -it -v claude-home:/home/node -v "$(pwd):/work" -u node -w /work claude-code-jail $cmd $@
+docker run --rm -it -v claude-home:/home/node -v "$(pwd):/work" -u node -w /work \
+	-e 'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/node/.local/bin' \
+	-e DISABLE_AUTOUPDATER=1 \
+	claude-code-jail $cmd $@
